@@ -5,13 +5,14 @@ workflows:
     instance_type: mac_mini_m2
     environment:
       groups:
-        - appstore_credentials # APP_STORE_CONNECT_ISSUER_ID, KEY_ID, CERTIFICATE_PRIVATE_KEY vb.
+        - appstore_credentials # APP_STORE_CONNECT_ISSUER_ID, KEY_ID, PRIVATE_KEY vb.
       flutter: stable
       xcode: latest
       cocoapods: default
     scripts:
       - name: Get Flutter dependencies
-        flutter pub get
+        script: |
+          flutter pub get
       - name: Ensure iOS Podfile exists
         script: |
           if [ ! -f "ios/Podfile" ]; then
