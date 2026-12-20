@@ -1,0 +1,19 @@
+include: package:flutter_lints/flutter.yaml
+
+analyzer:
+  exclude:
+    - "**/*.g.dart" # Isar/Freezed gibi paketlerin ürettiği dosyaları analiz dışı tutar
+    - build/**
+    - android/**
+    - ios/**
+    - web/**
+    - windows/**
+    - macos/**
+    - linux/**
+
+  errors:
+    experimental_member_use: ignore # Deneysel metod uyarılarını kapatır
+
+linter:
+  rules:
+    avoid_print: false # print() kullanımındaki mavi uyarı çizgilerini kaldırır
