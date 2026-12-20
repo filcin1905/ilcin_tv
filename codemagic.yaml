@@ -1,11 +1,9 @@
 workflows:
-  ios-release:
-    name: ilcin_tv iOS Release & TestFlight
+  ios-unsigned-test:
+    name: ilcin_tv iOS Unsigned Build Test
     max_build_duration: 60
     instance_type: mac_mini_m2
     environment:
-      groups:
-        - appstore_credentials # APP_STORE_CONNECT_ISSUER_ID, KEY_ID, PRIVATE_KEY vb.
       flutter: stable
       xcode: latest
       cocoapods: default
@@ -22,21 +20,12 @@ workflows:
         script: |
           cd ios
           pod install --repo-update
-      - name: Analyze project (non-blocking check)
+      - name: Analyze project
         script: |
-          flutter analyze || true
-      - name: Set up code signing settings on Xcode project
+          flutter analyze
+      - name: Build iOS without code signing
         script: |
-          xcode-project use-profiles
-      - name: Build IPA for distribution
-        script: |
-          flutter build ipa --release --export-options-plist=/Users/builder/export_options.plist
+          flutter build ios --release --no-codesign
     artifacts:
-      - build/ios/ipa/*.ipa
+      - build/ios/iphoneos/*.app
       - /tmp/xcodebuild_logs/*.log
-    publishing:
-      app_store_connect:
-        api_key: $APP_STORE_CONNECT_PRIVATE_KEY
-        key_id: $APP_STORE_CONNECT_KEY_ID
-        issuer_id: $APP_STORE_CONNECT_ISSUER_ID
-        submit_to_testflight: true
